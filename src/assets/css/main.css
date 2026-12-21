@@ -502,3 +502,7 @@ p { margin: 0 0 var(--space-4); }
   .hero, .page-hero { background: none; color: #000; }
   .hero h1, .page-hero h1 { color: #000; }
 }
+@media (max-width: 400px) {
+  .brand { gap: var(--space-2); }
+  .brand-tag { font-size: 0.6875rem; letter-spacing: 0; white-space: nowrap; }
+}
