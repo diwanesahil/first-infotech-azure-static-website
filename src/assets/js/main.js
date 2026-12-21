@@ -1,5 +1,5 @@
 /**
- * First Infotech Solutions — site behaviour.
+ * DK Global Infotech — site behaviour.
  * No dependencies. Loaded with `defer`, so the DOM is ready when this runs.
  */
 (() => {
