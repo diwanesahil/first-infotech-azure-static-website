@@ -2,7 +2,7 @@
   "_readme": "Central site configuration. Edit values here, then run `python3 scripts/build.py`. Empty strings hide that item on the site.",
   "name": "DK Global Infotech",
   "shortName": "DK Global Infotech",
-  "tagline": "Learn | Build | Grow",
+  "tagline": "Your partner in cloud & AI",
   "url": "https://www.dkglobalinfotech.com",
   "locale": "en_IN",
   "description": "Azure cloud, DevOps and Cloud AI consulting, hands-on training courses and student internships in India.",

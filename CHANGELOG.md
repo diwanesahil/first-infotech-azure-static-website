@@ -2,6 +2,12 @@
 
 All notable changes to this website are documented here.
 
+## [2.2.0] - 2026-12-21
+
+### Changed
+- New "DK orbit" logo: DK monogram with an orbit ring; regenerated favicon, app icons and social share image.
+- New tagline "Your partner in cloud & AI" in the header and footer, and as the Home "Why us" and About headings.
+
 ## [2.1.0] - 2026-12-21
 
 ### Changed

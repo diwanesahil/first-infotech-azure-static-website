@@ -1,16 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
   <title id="t">DK Global Infotech logo</title>
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3a95f5"/>
-      <stop offset="1" stop-color="#0a2a5a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c63c9"/>
+      <stop offset="1" stop-color="#05193d"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6cd4ff"/>
+      <stop offset="1" stop-color="#3a95f5"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <!-- orbit / globe arc -->
-  <path d="M10 40c6 9 38 11 44-4" fill="none" stroke="#6cd4ff" stroke-width="3" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>
+  <!-- orbit ring (global) -->
+  <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(-24 32 32)" fill="none" stroke="url(#orbit)" stroke-width="2.6"/>
   <!-- D -->
-  <path d="M14 17v24h6.5a12 12 0 0 0 0-24Z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M15 19v26h6a13 13 0 0 0 0-26Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
   <!-- K -->
-  <path d="M39 17v24M51 17 40.5 29 51 41" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 19v26M51 19 41 32l10 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- satellite -->
+  <circle cx="54.5" cy="21" r="3.2" fill="#6cd4ff"/>
 </svg>
