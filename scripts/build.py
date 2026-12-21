@@ -215,7 +215,7 @@ def c_contact_form(site: dict, page: dict) -> str:
             <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="field full">
-            <label class="checkbox" for="consent">
+            <label class="checkbox">
               <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">
               <span>I agree that {esc(site['name'])} can use these details to reply to my enquiry, as described in the <a href="/privacy/">privacy policy</a>.</span>
             </label>
