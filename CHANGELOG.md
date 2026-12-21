@@ -2,6 +2,13 @@
 
 All notable changes to this website are documented here.
 
+## [2.2.0] - 2026-12-21
+
+### Added
+- Playwright browser test suite (desktop and mobile): page health, SEO tags, navigation and mobile menu, contact form flows (mocked API), course pages, 404, FAQ, skip link and horizontal-overflow checks.
+- Browser tests run in the Quality checks workflow on every pull request, with screenshots and traces on failure.
+- Root `package.json` with `npm test`, `npm run test:e2e`, `npm run serve` and related scripts.
+
 ## [2.1.1] - 2026-12-21
 
 ### Fixed

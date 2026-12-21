@@ -1,0 +1,18 @@
+{
+  "name": "dk-global-infotech-website",
+  "version": "2.2.0",
+  "private": true,
+  "description": "DK Global Infotech website: static site build, browser tests and tooling.",
+  "scripts": {
+    "build": "python3 scripts/build.py --check",
+    "serve": "node tests/e2e/static-server.js",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report",
+    "test:api": "npm --prefix api test",
+    "test": "npm run build && npm run test:api && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
