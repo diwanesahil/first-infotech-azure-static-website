@@ -1,0 +1,14 @@
+{
+  "name": "first-infotech-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Functions API for the First Infotech Solutions website (contact form).",
+  "main": "src/functions/*.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.1"
+  }
+}

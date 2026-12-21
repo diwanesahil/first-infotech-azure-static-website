@@ -1,0 +1,35 @@
+---
+{
+  "title": "Contact Us",
+  "description": "Contact First Infotech Solutions about Azure and DevOps services, Cloud AI projects, training courses, internships or college partnerships.",
+  "path": "/contact/",
+  "nav": "contact",
+  "priority": "0.8",
+  "trail": [["Contact", "/contact/"]],
+  "hero": {
+    "eyebrow": "Contact us",
+    "title": "Let's talk about what you need",
+    "lead": "Whether you're a business planning a cloud or AI project, a learner choosing a course, or a college exploring internships, we'd be glad to hear from you."
+  }
+}
+---
+    <section class="section" aria-labelledby="form-title">
+      <div class="container split split-wide">
+        <div>
+          <h2 id="form-title" class="sr-only">Send us a message</h2>
+{{ component:contact_form }}
+        </div>
+        <div class="stack">
+          <h2>Other ways to reach us</h2>
+{{ component:contact_details }}
+          <div class="panel mt-6">
+            <h3>What happens next?</h3>
+            <ol class="check-list">
+              <li>{{ icon:check-circle }}<span>We read every message personally.</span></li>
+              <li>{{ icon:check-circle }}<span>We reply by email, usually with a few questions or a suggested next step.</span></li>
+              <li>{{ icon:check-circle }}<span>If it helps, we'll arrange a short call at a time that suits you.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,79 @@
+---
+{
+  "title": "Azure, Terraform, Kubernetes & DevOps Training Courses",
+  "description": "Live, instructor-led courses in Azure Cloud Engineering, Terraform on Azure, Docker, Kubernetes and AKS, and Azure DevOps, plus a complete 6-week career program.",
+  "path": "/training/",
+  "nav": "training",
+  "priority": "0.9",
+  "trail": [["Training", "/training/"]],
+  "hero": {
+    "eyebrow": "Training courses",
+    "title": "Learn cloud and DevOps by actually doing it",
+    "lead": "Live, instructor-led courses with hands-on labs, real-world scenarios and a portfolio project, designed for students, career switchers and working professionals.",
+    "chips": [["monitor", "Live sessions"], ["code", "Hands-on labs"], ["award", "Portfolio projects"]],
+    "actions": [{"label": "Find the right course", "href": "#courses"}, {"label": "Ask a question", "href": "/contact/?topic=training", "style": "ghost"}]
+  },
+  "faqs": [
+    ["Do I need prior experience?", "Our Azure Cloud Engineering and Azure DevOps courses are suitable for beginners with basic computer and networking knowledge. Each course page lists its prerequisites, and we're happy to advise if you're unsure."],
+    ["How are classes delivered?", "Classes are live and instructor-led, with hands-on labs after each topic. Online sessions are available, and in-person batches can be arranged depending on location and demand."],
+    ["Will I get a certificate?", "Learners who complete the course and its capstone receive a certificate of completion from First Infotech Solutions. Our courses also help you prepare for Microsoft and HashiCorp certification exams, which are booked separately."],
+    ["Can I pay in instalments?", "Payment options, including instalments, are discussed when you enquire. Get in touch and we'll explain what's available for your chosen course."],
+    ["Do you offer corporate or college batches?", "Yes. We can run private batches for teams or colleges and tailor the content and schedule. <a href=\"/contact/?topic=college\">Contact us</a> to discuss your requirements."]
+  ],
+  "cta": {"title": "Not sure which course fits?", "text": "Tell us about your background and goals and we'll recommend a learning path, with no obligation.", "label": "Get a recommendation", "href": "/contact/?topic=training"}
+}
+---
+    <section id="courses" class="section" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our courses</p>
+          <h2 id="courses-title">Choose your course</h2>
+          <p class="lead">Take courses individually, or save with the complete program that takes you from fundamentals to a job-ready portfolio.</p>
+        </div>
+{{ component:course_cards }}
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="format-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">How you'll learn</p>
+          <h2 id="format-title">Designed for real understanding</h2>
+          <p class="lead">Short explanations, then you build it yourself. That's how skills stick and how you build a portfolio employers want to see.</p>
+        </div>
+        <ul class="feature-list">
+          <li><span class="icon-tile tone-blue">{{ icon:monitor }}</span><div><h3>Live, instructor-led sessions</h3><p>Ask questions as you go and learn from real project experience.</p></div></li>
+          <li><span class="icon-tile tone-violet">{{ icon:code }}</span><div><h3>Hands-on labs</h3><p>Practise every topic in a real cloud environment, not just slides.</p></div></li>
+          <li><span class="icon-tile tone-green">{{ icon:briefcase }}</span><div><h3>Capstone projects</h3><p>Finish with a documented project you can show in interviews.</p></div></li>
+          <li><span class="icon-tile tone-orange">{{ icon:users }}</span><div><h3>Small batches</h3><p>Personal attention and feedback on your work.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="path-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Learning path</p>
+          <h2 id="path-title">The complete program, step by step</h2>
+          <p class="lead">The <a href="/training/complete-azure-devops-program/">Complete Azure &amp; DevOps Program</a> combines all four courses in a logical order.</p>
+        </div>
+        <ol class="steps">
+          <li data-reveal><h3>Azure Cloud Engineering</h3><p>Identity, networking, compute, storage and monitoring on Azure.</p></li>
+          <li data-reveal><h3>Terraform on Azure</h3><p>Automate everything you built, as reusable code.</p></li>
+          <li data-reveal><h3>Docker, Kubernetes &amp; AKS</h3><p>Containerise apps and run them on Kubernetes.</p></li>
+          <li data-reveal><h3>Azure DevOps</h3><p>Ship it all with CI/CD, then complete your capstone.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="faq-title">
+      <div class="container-narrow">
+        <div class="section-head center">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions about our courses</h2>
+        </div>
+{{ component:faq }}
+      </div>
+    </section>
+
+{{ component:cta }}

@@ -1,37 +1,98 @@
-# First Infotech Solutions — Static Website
+# First Infotech Solutions — website
 
-A responsive static website for Azure/DevOps IT services, Cloud AI solutions, training courses and student internships. It uses only HTML, CSS and vanilla JavaScript; there is no Node.js backend, database or server-side runtime.
+Production website for First Infotech Solutions: Azure and DevOps services, Cloud AI solutions, training courses and student internships.
 
-## Files
-- `index.html` — single-page site with navigation sections
-- `styles.css` — responsive styling
-- `script.js` — mobile menu, dynamic copyright year and contact form behaviour
-- `404.html` — fallback page
-- `assets/favicon.svg` — site icon
+- **Live site:** https://calm-glacier-0b9511c0f.2.azurestaticapps.net
+- **Hosting:** Azure Static Web Apps (static pages + a managed Azure Functions API for the contact form)
+- **Stack:** semantic HTML, modern CSS, vanilla JavaScript, a zero-dependency Python build script, and a Node.js 20 Azure Function
 
-## Before publishing
-1. Replace `YOUR-BUSINESS-EMAIL@example.com` in `script.js` with your official email address.
-2. Confirm course fees, durations, internship terms, business name and legal details.
-3. Add real phone number, address, privacy policy and terms as appropriate.
-4. The contact form uses `mailto:`. It opens the visitor's email app; it does **not** send/store form submissions on a server. For a form that submits directly, connect a form service or a serverless endpoint.
-5. Remove or amend any claims that do not match the services you actually provide.
+## Project structure
 
-## Deploy to Azure Storage static website hosting
-1. Create an Azure Storage account that supports static website hosting (a general-purpose v2 account).
-2. In the Azure portal, open **Storage account → Data management → Static website** and select **Enabled**.
-3. Set the index document name to `index.html` and the error document path to `404.html`, then save.
-4. Open the `$web` container created by Azure.
-5. Upload the contents of this folder (not the parent folder) to `$web`, preserving the `assets/` directory.
-6. Open the **Primary endpoint** shown in the Static website blade to test the site.
-
-Azure Storage static website hosting serves static files; it does not run backend code. For HTTPS with a custom domain, a managed edge service such as Azure Front Door or Azure CDN can be placed in front of the storage website endpoint. Azure Storage static website hosting by itself has limitations around custom-domain HTTPS and access controls; review current Azure documentation before choosing the production design.
-
-## Local preview
-You can open `index.html` directly in a browser. For a local web server, from this directory run:
-```bash
-python -m http.server 8080
 ```
-Then open `http://localhost:8080`.
+src/
+  site.json              ← business details, navigation and all course data (edit this first)
+  partials/layout.html   ← shared <head>, header and footer
+  pages/*.html           ← page content with a JSON front-matter block
+  assets/css/main.css    ← design system and all styles
+  assets/js/main.js      ← navigation, scroll effects, contact form
+  assets/img/            ← logo, icon sprite, hero illustration, social image
+  static/                ← copied to the site root (staticwebapp.config.json, manifest, favicon)
+api/                     ← Azure Functions (Node 20) contact form endpoint + unit tests
+scripts/build.py         ← builds src/ into public/ and checks links
+scripts/generate_images.py ← regenerates favicon/app icons/social image from the logo
+.github/workflows/       ← deploy pipeline and quality checks
+```
 
-## Important
-The course fees shown are based on the proposed fees discussed during planning and should be verified before launch. The business name is a proposed brand until legal registration/name availability is confirmed.
+Course pages (`/training/<slug>/`) are generated from the `courses` list in `src/site.json`, so adding or editing a course is a data change, not an HTML change.
+
+## Local development
+
+Requirements: Python 3.9+ and Node.js 20+.
+
+```bash
+python3 scripts/build.py --check      # build into ./public and verify links
+python3 -m http.server 8080 -d public # preview at http://localhost:8080
+cd api && npm test                    # API unit tests
+```
+
+To run the full site including the API locally, use the [Static Web Apps CLI](https://learn.microsoft.com/azure/static-web-apps/local-development):
+
+```bash
+npm install -g @azure/static-web-apps-cli azure-functions-core-tools@4
+cp api/local.settings.example.json api/local.settings.json   # then fill in values
+swa start public --api-location api
+```
+
+## Updating content
+
+| To change… | Edit |
+| --- | --- |
+| Email, phone, WhatsApp, city, social links | `src/site.json` → `contact`, `social` (empty values are hidden on the site) |
+| Course titles, fees, durations, syllabus | `src/site.json` → `courses` |
+| Page text | `src/pages/<page>.html` |
+| Header / footer | `src/partials/layout.html` |
+| Colours, spacing, typography | tokens at the top of `src/assets/css/main.css` |
+| Production domain | `src/site.json` → `url` (used for canonical URLs, sitemap and social tags) |
+
+Run `python3 scripts/build.py --check` after editing to catch broken links.
+
+## Contact form setup (required before launch)
+
+The form posts to `/api/contact`, which sends an email through **Azure Communication Services (ACS) Email**. No email address is exposed in the page source.
+
+1. In Azure, create a **Communication Services** resource and an **Email Communication Service** resource.
+2. Add a domain (the free *Azure managed domain* is fine to start, or verify your own) and connect it to the Communication Services resource.
+3. In the Static Web App → **Settings → Environment variables**, add:
+
+   | Name | Example |
+   | --- | --- |
+   | `ACS_CONNECTION_STRING` | `endpoint=https://<name>.communication.azure.com/;accesskey=<key>` |
+   | `CONTACT_SENDER` | `DoNotReply@<guid>.azurecomm.net` |
+   | `CONTACT_TO` | `you@yourcompany.com` (comma-separate multiple) |
+
+Until these are set the API returns `503` and visitors see a friendly "temporarily unavailable" message (with your email as a fallback if `contact.email` is set in `site.json`).
+
+Spam protection: honeypot field, minimum fill time, same-origin check, payload size limit and per-IP rate limiting.
+
+## Deployment
+
+- **Pull requests** build the site, run tests and deploy to a **preview environment**. The URL is posted on the PR.
+- **Merging to `main`** deploys to production.
+- The deploy workflow builds `public/` with `scripts/build.py` and deploys it with the API from `api/`.
+
+## Standards built in
+
+- **Accessibility (WCAG 2.2 AA):** semantic landmarks, skip link, visible focus styles, 16px base text, accessible mobile menu (Esc to close), labelled form fields with inline errors, `prefers-reduced-motion` support, sufficient colour contrast.
+- **SEO:** unique titles and descriptions, canonical URLs, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, JSON-LD (Organization, BreadcrumbList, Course, FAQPage).
+- **Security:** strict Content-Security-Policy (no inline scripts or styles), HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy; API input validation.
+- **Performance:** no web fonts or frameworks, SVG icons, long-term caching of versioned CSS/JS, responsive images.
+- **Quality gates (CI):** link checking, HTML validation, API unit tests and Lighthouse budgets on every pull request.
+
+## Before launch checklist
+
+- [ ] Fill in `contact` and `social` details in `src/site.json`
+- [ ] Configure the contact form environment variables in Azure and send a test enquiry
+- [ ] Confirm course fees, durations and syllabus content
+- [ ] Review the privacy policy and terms with a legal adviser
+- [ ] If you add a custom domain, update `url` in `src/site.json`
+- [ ] Confirm the business name and legal entity details

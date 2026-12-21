@@ -1,0 +1,157 @@
+{
+  "_readme": "Central site configuration. Edit values here, then run `python3 scripts/build.py`. Empty strings hide that item on the site.",
+  "name": "First Infotech Solutions",
+  "shortName": "First Infotech",
+  "tagline": "Learn | Build | Grow",
+  "url": "https://calm-glacier-0b9511c0f.2.azurestaticapps.net",
+  "locale": "en_IN",
+  "description": "Azure cloud, DevOps and Cloud AI consulting, hands-on training courses and student internships in India.",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "city": "",
+    "region": "",
+    "country": "India",
+    "hours": ""
+  },
+  "social": {
+    "linkedin": "",
+    "youtube": "",
+    "github": "",
+    "instagram": ""
+  },
+  "legal": {
+    "entityName": "First Infotech Solutions",
+    "lastUpdated": "21 December 2026",
+    "governingLaw": "India"
+  },
+  "nav": [
+    { "id": "services", "label": "Services", "href": "/services/" },
+    { "id": "cloud-ai", "label": "Cloud AI", "href": "/cloud-ai/" },
+    { "id": "training", "label": "Training", "href": "/training/" },
+    { "id": "internships", "label": "Internships", "href": "/internships/" },
+    { "id": "about", "label": "About", "href": "/about/" },
+    { "id": "contact", "label": "Contact", "href": "/contact/" }
+  ],
+  "courses": [
+    {
+      "slug": "azure-cloud-engineering",
+      "title": "Azure Cloud Engineering",
+      "icon": "cloud",
+      "tone": "blue",
+      "summary": "Build, secure and operate real infrastructure on Microsoft Azure.",
+      "intro": "A practical foundation in Azure for people who want to work as cloud or infrastructure engineers. You'll design networks, deploy compute and storage, set up identity and monitoring, and finish by deploying a complete multi-tier application.",
+      "price": 10000,
+      "duration": "2 weeks",
+      "level": "Beginner to intermediate",
+      "format": "Live, instructor-led with hands-on labs",
+      "audience": ["Students and fresh graduates starting a cloud career", "System administrators moving from on-premises to Azure", "Developers who want to understand the platform they deploy to"],
+      "prerequisites": ["Basic computer networking (IP addresses, DNS, ports)", "Comfort using a Windows or Linux command line"],
+      "modules": [
+        { "title": "Azure fundamentals", "text": "Subscriptions, resource groups, regions, the Azure portal, CLI and cost basics." },
+        { "title": "Identity and access", "text": "Microsoft Entra ID, users and groups, role-based access control (RBAC) and least privilege." },
+        { "title": "Networking", "text": "Virtual networks, subnets, network security groups, peering, load balancers and DNS." },
+        { "title": "Compute", "text": "Virtual machines, scale sets, App Service and choosing the right compute option." },
+        { "title": "Storage and backup", "text": "Storage accounts, blob and file storage, redundancy options and Azure Backup." },
+        { "title": "Monitoring and governance", "text": "Azure Monitor, Log Analytics, alerts, tags and Azure Policy." },
+        { "title": "Capstone project", "text": "Design and deploy a secure multi-tier application, then document your architecture." }
+      ],
+      "outcomes": ["Design a secure Azure network for a real application", "Deploy and manage VMs, App Service and storage", "Apply RBAC and governance basics", "Set up monitoring and alerts", "Present a documented capstone project for your portfolio"]
+    },
+    {
+      "slug": "terraform-on-azure",
+      "title": "Terraform on Azure",
+      "icon": "layers",
+      "tone": "violet",
+      "summary": "Automate Azure infrastructure with reusable Infrastructure as Code.",
+      "intro": "Learn to describe Azure infrastructure as code with Terraform, so environments are repeatable, reviewable and safe to change. The course moves from first resources to modules, remote state and automated pipelines.",
+      "price": 7000,
+      "duration": "2 weeks",
+      "level": "Intermediate",
+      "format": "Live, instructor-led with hands-on labs",
+      "audience": ["Cloud engineers who build Azure environments by hand today", "DevOps engineers adopting Infrastructure as Code", "Graduates of our Azure Cloud Engineering course"],
+      "prerequisites": ["Working knowledge of core Azure services", "Basic Git usage"],
+      "modules": [
+        { "title": "Infrastructure as Code concepts", "text": "Why IaC, declarative vs imperative, and how Terraform works." },
+        { "title": "Terraform basics", "text": "Providers, resources, variables, outputs and the plan/apply workflow." },
+        { "title": "State management", "text": "Remote state in Azure Storage, locking, workspaces and importing existing resources." },
+        { "title": "Modules", "text": "Writing reusable modules, versioning and module composition." },
+        { "title": "Real-world patterns", "text": "Networking, AKS and App Service deployments, naming and tagging standards." },
+        { "title": "Terraform in CI/CD", "text": "Running plan and apply from pipelines with approvals and secure credentials." }
+      ],
+      "outcomes": ["Write clean, reusable Terraform for Azure", "Manage remote state safely in a team", "Build and publish your own modules", "Run Terraform from a CI/CD pipeline"]
+    },
+    {
+      "slug": "docker-kubernetes-aks",
+      "title": "Docker, Kubernetes & AKS",
+      "icon": "box",
+      "tone": "teal",
+      "summary": "Containerise applications and run them on Azure Kubernetes Service.",
+      "intro": "Go from a working application to a production-style deployment on Azure Kubernetes Service. You'll package apps with Docker, learn core Kubernetes objects, and operate a cluster with ingress, scaling and monitoring.",
+      "price": 7000,
+      "duration": "2 weeks",
+      "level": "Intermediate",
+      "format": "Live, instructor-led with hands-on labs",
+      "audience": ["Developers deploying containerised applications", "Cloud and DevOps engineers moving to Kubernetes", "Students preparing for DevOps roles"],
+      "prerequisites": ["Comfort with the Linux command line", "Basic understanding of how web applications run"],
+      "modules": [
+        { "title": "Docker essentials", "text": "Images, containers, Dockerfiles, multi-stage builds and registries." },
+        { "title": "Kubernetes core objects", "text": "Pods, deployments, services, config maps, secrets and namespaces." },
+        { "title": "AKS setup", "text": "Creating clusters, node pools, Azure Container Registry integration and access control." },
+        { "title": "Networking and ingress", "text": "Service types, ingress controllers, TLS and network policies." },
+        { "title": "Scaling and reliability", "text": "Health probes, autoscaling, rolling updates and resource limits." },
+        { "title": "Observability", "text": "Container Insights, logs, metrics and troubleshooting a failing workload." }
+      ],
+      "outcomes": ["Containerise an application with Docker", "Deploy and expose workloads on AKS", "Configure scaling, health checks and ingress", "Troubleshoot common Kubernetes problems"]
+    },
+    {
+      "slug": "azure-devops",
+      "title": "Azure DevOps",
+      "icon": "infinity",
+      "tone": "navy",
+      "summary": "Build CI/CD pipelines and improve how your team ships software.",
+      "intro": "Learn to automate building, testing and releasing software with Azure DevOps. You'll create YAML pipelines, manage environments and approvals, and deploy to Azure safely and repeatably.",
+      "price": 7000,
+      "duration": "2 weeks",
+      "level": "Beginner to intermediate",
+      "format": "Live, instructor-led with hands-on labs",
+      "audience": ["Developers and testers who want to automate releases", "System administrators moving into DevOps", "Students preparing for DevOps roles"],
+      "prerequisites": ["Basic Git usage", "Familiarity with at least one programming or scripting language"],
+      "modules": [
+        { "title": "DevOps practices", "text": "Culture, flow, feedback and how CI/CD fits together." },
+        { "title": "Azure Boards and Repos", "text": "Work items, branching strategies, pull requests and branch policies." },
+        { "title": "YAML pipelines", "text": "Stages, jobs, triggers, variables, templates and artifacts." },
+        { "title": "Releases and environments", "text": "Deploying to Azure with environments, approvals and service connections." },
+        { "title": "Quality and security", "text": "Automated tests, code scanning and secret management with Key Vault." },
+        { "title": "Capstone pipeline", "text": "Build an end-to-end pipeline that deploys an application to Azure." }
+      ],
+      "outcomes": ["Create multi-stage YAML pipelines", "Set up branch policies and pull-request checks", "Deploy to Azure with approvals and secure secrets", "Present an end-to-end CI/CD project"]
+    },
+    {
+      "slug": "complete-azure-devops-program",
+      "title": "Complete Azure & DevOps Program",
+      "icon": "award",
+      "tone": "orange",
+      "featured": true,
+      "summary": "The full pathway: Azure, Terraform, Kubernetes and Azure DevOps in one program.",
+      "intro": "Our complete career pathway combines all four courses into one structured program. You'll build cloud infrastructure, automate it with Terraform, run applications on AKS and ship them with CI/CD, finishing with an end-to-end portfolio project.",
+      "price": 28000,
+      "saving": 3000,
+      "duration": "6 weeks",
+      "level": "Beginner to job-ready",
+      "format": "Live, instructor-led with hands-on labs and a capstone",
+      "audience": ["Students and graduates aiming for cloud or DevOps roles", "Professionals switching careers into cloud", "Anyone who wants one structured path instead of separate courses"],
+      "prerequisites": ["Basic computer networking", "Comfort with a command line", "Commitment to regular lab practice"],
+      "modules": [
+        { "title": "Azure Cloud Engineering", "text": "Identity, networking, compute, storage, monitoring and governance on Azure." },
+        { "title": "Terraform on Azure", "text": "Infrastructure as Code, remote state, modules and automation." },
+        { "title": "Docker, Kubernetes & AKS", "text": "Containers, Kubernetes objects, AKS operations, scaling and observability." },
+        { "title": "Azure DevOps", "text": "Repos, YAML pipelines, environments, approvals and secure deployments." },
+        { "title": "End-to-end capstone", "text": "Provision with Terraform, deploy to AKS through a CI/CD pipeline and document the whole system." },
+        { "title": "Career preparation", "text": "Portfolio review, CV guidance and interview practice for cloud and DevOps roles." }
+      ],
+      "outcomes": ["Everything from the four individual courses", "A complete, documented end-to-end project for your portfolio", "Feedback on your CV and interview readiness"]
+    }
+  ]
+}

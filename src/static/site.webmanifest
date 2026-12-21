@@ -1,0 +1,14 @@
+{
+  "name": "First Infotech Solutions",
+  "short_name": "First Infotech",
+  "description": "Azure cloud, DevOps and Cloud AI consulting, training courses and internships.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#061b3c",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

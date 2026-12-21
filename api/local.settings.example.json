@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "ACS_CONNECTION_STRING": "endpoint=https://<your-resource>.communication.azure.com/;accesskey=<your-key>",
+    "CONTACT_SENDER": "DoNotReply@<your-domain>.azurecomm.net",
+    "CONTACT_TO": "you@yourcompany.com"
+  }
+}
