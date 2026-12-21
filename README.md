@@ -31,9 +31,32 @@ Requirements: Python 3.9+ and Node.js 20+.
 
 ```bash
 python3 scripts/build.py --check      # build into ./public and verify links
-python3 -m http.server 8080 -d public # preview at http://localhost:8080
-cd api && npm test                    # API unit tests
+npm run serve                         # preview at http://127.0.0.1:4173 (behaves like Azure, incl. 404 page)
 ```
+
+## Testing
+
+| Suite | What it covers | Command |
+| --- | --- | --- |
+| Build checks | Internal links, anchors, icons, leftover template tokens | `npm run build` |
+| API unit tests | Contact form validation, spam checks, ACS email signing, error codes, rate limiting | `npm run test:api` |
+| Browser tests (Playwright) | Every page loads cleanly (no console errors, broken images, failed requests), titles/meta/canonical, desktop + mobile navigation, mobile menu, contact form (validation, success, server errors, API down fallback, rate limit), course pages and fees, 404 page, FAQ, skip link, no horizontal scrolling | `npm run test:e2e` |
+| HTML validation | Valid HTML and accessibility rules | `npx html-validate "public/**/*.html"` |
+| Lighthouse | Accessibility, SEO, best practices and performance budgets | `npx @lhci/cli@0.14.x autorun --config=.lighthouserc.json` |
+
+First time only: `npm install && npx playwright install chromium`.
+Run everything with `npm test` (build, API tests, browser tests).
+
+Browser tests run on a desktop (1366×900) and a mobile (Pixel 7) profile. Useful options:
+
+```bash
+npx playwright test --project=mobile          # only the mobile run
+npx playwright test contact-form              # only one file
+npx playwright test --headed                  # watch the browser
+npx playwright show-report                    # open the HTML report after a run
+```
+
+The contact form tests mock `/api/contact`, so no email is ever sent. All suites run automatically on every pull request (**Quality checks** workflow); if browser tests fail, screenshots and traces are attached to the run as the `playwright-report` artifact.
 
 To run the full site including the API locally, use the [Static Web Apps CLI](https://learn.microsoft.com/azure/static-web-apps/local-development):
 

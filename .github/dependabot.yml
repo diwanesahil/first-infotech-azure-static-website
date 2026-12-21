@@ -8,3 +8,7 @@ updates:
     directory: "/api"
     schedule:
       interval: "monthly"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"

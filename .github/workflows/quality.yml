@@ -48,6 +48,24 @@ jobs:
         working-directory: api
         run: npm test
 
+      - name: Install browser test tools
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Browser tests (desktop and mobile)
+        run: npx playwright test
+
+      - name: Upload browser test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
       - name: Lighthouse (accessibility, SEO, best practices, performance)
         run: npx --yes @lhci/cli@0.14.x autorun --config=.lighthouserc.json
 

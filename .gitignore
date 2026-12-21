@@ -8,6 +8,9 @@ api/local.settings.json
 __azurite_*
 
 # Tooling
+test-results/
+playwright-report/
+package-lock.json
 .lighthouseci/
 __pycache__/
 *.pyc
