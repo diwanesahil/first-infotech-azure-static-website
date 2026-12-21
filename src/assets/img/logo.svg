@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
-  <title id="t">First Infotech Solutions logo</title>
+  <title id="t">DK Global Infotech logo</title>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#3a95f5"/>
@@ -7,6 +7,10 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M20 45h25a8.5 8.5 0 0 0 1.4-16.9A12 12 0 0 0 23.6 27 9 9 0 0 0 20 45Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M29 40V27h9M29 33.5h7" fill="none" stroke="#6cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- orbit / globe arc -->
+  <path d="M10 40c6 9 38 11 44-4" fill="none" stroke="#6cd4ff" stroke-width="3" stroke-linecap="round"/>
+  <!-- D -->
+  <path d="M14 17v24h6.5a12 12 0 0 0 0-24Z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- K -->
+  <path d="M39 17v24M51 17 40.5 29 51 41" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
