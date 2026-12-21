@@ -1,8 +1,8 @@
 {
-  "name": "first-infotech-api",
+  "name": "dk-global-infotech-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Azure Functions API for the First Infotech Solutions website (contact form).",
+  "description": "Azure Functions API for the DK Global Infotech website (contact form).",
   "main": "src/functions/*.js",
   "engines": { "node": ">=20" },
   "scripts": {

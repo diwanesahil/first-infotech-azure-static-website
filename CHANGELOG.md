@@ -2,6 +2,13 @@
 
 All notable changes to this website are documented here.
 
+## [2.1.0] - 2026-12-21
+
+### Changed
+- Rebranded from First Infotech Solutions to **DK Global Infotech**: new DK logo, favicon, app icons and social share image.
+- Canonical URLs, sitemap and social tags now use the custom domain `https://www.dkglobalinfotech.com`.
+- Contact email shown on the site set to the owner's address.
+
 ## [2.0.0] - 2026-12-21
 
 ### Added

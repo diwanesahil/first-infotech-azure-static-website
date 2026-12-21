@@ -1,8 +1,8 @@
-# First Infotech Solutions — website
+# DK Global Infotech — website
 
-Production website for First Infotech Solutions: Azure and DevOps services, Cloud AI solutions, training courses and student internships.
+Production website for DK Global Infotech: Azure and DevOps services, Cloud AI solutions, training courses and student internships.
 
-- **Live site:** https://calm-glacier-0b9511c0f.2.azurestaticapps.net
+- **Live site:** https://www.dkglobalinfotech.com (Azure default URL: https://calm-glacier-0b9511c0f.2.azurestaticapps.net)
 - **Hosting:** Azure Static Web Apps (static pages + a managed Azure Functions API for the contact form)
 - **Stack:** semantic HTML, modern CSS, vanilla JavaScript, a zero-dependency Python build script, and a Node.js 20 Azure Function
 

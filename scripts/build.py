@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Static site builder for First Infotech Solutions.
+Static site builder for DK Global Infotech.
 
 Zero dependencies (Python 3.9+ standard library only).
 

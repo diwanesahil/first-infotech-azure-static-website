@@ -58,7 +58,7 @@ function validateContact(input) {
 }
 
 /** Build the plain-text notification email. Plain text avoids any HTML injection. */
-function buildEmail(data, { receivedAt = new Date(), siteName = "First Infotech Solutions" } = {}) {
+function buildEmail(data, { receivedAt = new Date(), siteName = "DK Global Infotech" } = {}) {
   const subject = `Website enquiry: ${data.interestLabel} from ${data.name}`.slice(0, 200);
   const lines = [
     `New enquiry from the ${siteName} website`,
