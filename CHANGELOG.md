@@ -2,6 +2,11 @@
 
 All notable changes to this website are documented here.
 
+## [2.1.1] - 2026-12-21
+
+### Fixed
+- Changed images (logo, icons, share image, favicon) now show immediately: image URLs get a content-hash `?v=` version, so browsers no longer serve a cached old copy for up to 7 days.
+
 ## [2.1.0] - 2026-12-21
 
 ### Changed

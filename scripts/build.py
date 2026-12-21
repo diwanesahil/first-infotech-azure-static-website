@@ -438,6 +438,23 @@ def parse_page(path: Path) -> tuple[dict, str]:
     return meta, raw[m.end():]
 
 
+ASSET_REF = re.compile(r'="((?:https?://[^"/]+)?)(/assets/img/[^"#?]+|/favicon\.ico|/site\.webmanifest)(#[^"]*)?"')
+_hash_cache: dict[str, str] = {}
+
+
+def file_hash(url_path: str) -> str:
+    """Short content hash of a built file, used as a cache-busting ?v= query."""
+    if url_path not in _hash_cache:
+        f = OUT / url_path.lstrip("/")
+        _hash_cache[url_path] = hashlib.sha256(f.read_bytes()).hexdigest()[:10] if f.exists() else "0"
+    return _hash_cache[url_path]
+
+
+def version_assets(text: str) -> str:
+    """Append ?v=<hash> to image, favicon and manifest URLs so browsers fetch new versions immediately."""
+    return ASSET_REF.sub(lambda m: f'="{m.group(1)}{m.group(2)}?v={file_hash(m.group(2))}{m.group(3) or ""}"', text)
+
+
 def output_file(url_path: str) -> Path:
     if url_path.endswith(".html"):
         return OUT / url_path.lstrip("/")
@@ -477,7 +494,7 @@ def build(check: bool) -> int:
             "nav": nav_html(site, meta.get("nav")), "footer_contact": footer_contact_html(site), "content": content,
             "_html_keys": {"page.hero", "page.jsonld"},
         }
-        out_html = render_tokens(layout, ctx)
+        out_html = version_assets(render_tokens(layout, ctx))
         dest = output_file(meta["path"])
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out_html, encoding="utf-8")
@@ -527,7 +544,7 @@ def verify() -> int:
         for frag in re.findall(r'href="#([^"]+)"', text):
             if frag not in ids_for(page):
                 errors.append(f"{page.relative_to(OUT)}: missing in-page anchor #{frag}")
-        for sym in re.findall(r'icons\.svg#([\w-]+)', text):
+        for sym in re.findall(r'icons\.svg(?:\?[^"#]*)?#([\w-]+)', text):
             sprite = (OUT / "assets/img/icons.svg").read_text(encoding="utf-8")
             if f'id="{sym}"' not in sprite:
                 errors.append(f"{page.relative_to(OUT)}: unknown icon '{sym}'")
