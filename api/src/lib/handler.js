@@ -4,12 +4,27 @@
  * Framework-independent contact handler, so it can be unit tested without the
  * Azure Functions runtime. src/functions/contact.js adapts it to Azure Functions.
  */
-const { validateContact, buildEmail } = require("./validate");
+const { validateContact, buildEmail, buildAutoReply } = require("./validate");
 const { parseConnectionString, sendEmail } = require("./email");
 
 const MAX_BODY_BYTES = 10 * 1024;
 const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 5 };
 const hits = new Map(); // best-effort, per-instance rate limiting
+const AUTO_REPLY_LIMIT = { windowMs: 24 * 60 * 60 * 1000, max: 3 };
+const autoReplies = new Map(); // recipient -> timestamps, so one address can't be flooded
+
+function autoReplyAllowed(address, now = Date.now()) {
+  const recent = (autoReplies.get(address) || []).filter((t) => now - t < AUTO_REPLY_LIMIT.windowMs);
+  if (recent.length >= AUTO_REPLY_LIMIT.max) return false;
+  recent.push(now);
+  autoReplies.set(address, recent);
+  if (autoReplies.size > 5000) autoReplies.clear();
+  return true;
+}
+
+function autoReplyEnabled(env) {
+  return !/^(false|off|0|no)$/i.test(String(env.AUTO_REPLY ?? "true").trim());
+}
 
 function rateLimited(key, now = Date.now()) {
   if (!key) return false;
@@ -124,7 +139,32 @@ async function handleContact(request, { env = process.env, log = console, fetchI
   }
 
   log.info && log.info(`contact: enquiry sent (interest=${result.data.interest})`);
+
+  // Confirmation to the visitor. Never blocks or fails the enquiry itself.
+  if (autoReplyEnabled(env) && !to.includes(result.data.email)) {
+    if (!autoReplyAllowed(result.data.email)) {
+      log.warn && log.warn("contact: auto-reply skipped (per-recipient daily limit reached)");
+    } else {
+      const replyAddress = env.CONTACT_REPLY_TO || to[0];
+      const reply = buildAutoReply(result.data, {
+        siteName: env.SITE_NAME || undefined,
+        siteUrl: env.SITE_URL || undefined,
+        replyAddress,
+      });
+      try {
+        await sendEmail({
+          connection, sender, to: [result.data.email], subject: reply.subject, text: reply.text,
+          replyTo: replyAddress, replyToName: env.SITE_NAME || "DK Global Infotech",
+          ...(fetchImpl ? { fetchImpl } : {}),
+        });
+        log.info && log.info("contact: auto-reply sent");
+      } catch (err) {
+        log.warn && log.warn(`contact: auto-reply failed: ${err.message} ${err.detail || ""}`);
+      }
+    }
+  }
+
   return json(200, { ok: true });
 }
 
-module.exports = { handleContact, rateLimited, isAllowedOrigin, _hits: hits, MAX_BODY_BYTES };
+module.exports = { handleContact, rateLimited, isAllowedOrigin, autoReplyEnabled, _hits: hits, _autoReplies: autoReplies, MAX_BODY_BYTES };
