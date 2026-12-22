@@ -161,15 +161,20 @@
         setStatus(body.error || "Too many messages. Please try again later.", "error");
         return;
       }
-      if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
+      if (!res.ok) {
+        const err = new Error(body.error || `Request failed (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
       form.reset();
       setStatus("Thank you — your message has been sent. We'll reply by email soon.", "success");
     } catch (err) {
       const fallback = form.dataset.fallbackEmail;
+      const ref = err && err.status ? ` (Error ${err.status})` : "";
       setStatus(
         fallback
-          ? `Sorry, we couldn't send your message just now. Please try again, or email us at ${fallback}.`
-          : "Sorry, we couldn't send your message just now. Please try again in a few minutes.",
+          ? `Sorry, we couldn't send your message just now. Please try again, or email us at ${fallback}.${ref}`
+          : `Sorry, we couldn't send your message just now. Please try again in a few minutes.${ref}`,
         "error"
       );
     } finally {

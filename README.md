@@ -95,7 +95,11 @@ The form posts to `/api/contact`, which sends an email through **Azure Communica
 
 Until these are set the API returns `503` and visitors see a friendly "temporarily unavailable" message (with your email as a fallback if `contact.email` is set in `site.json`).
 
-Spam protection: honeypot field, minimum fill time, same-origin check, payload size limit and per-IP rate limiting.
+Spam protection: honeypot field, minimum fill time, origin check, payload size limit and per-IP rate limiting.
+
+The origin check accepts `www.dkglobalinfotech.com`, `dkglobalinfotech.com` and this Static Web App's own `azurestaticapps.net` addresses (including PR previews). If you add another domain, list it in an optional `ALLOWED_ORIGINS` environment variable (comma-separated, e.g. `https://new-domain.com`).
+
+If the form fails, the message shows an error code: **503** = email settings missing, **502** = Azure Communication Services rejected the email (check connection string, sender and connected domain), **403** = submitted from an address not in the origin list.
 
 ## Deployment
 

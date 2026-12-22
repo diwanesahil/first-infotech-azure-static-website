@@ -79,6 +79,7 @@ test("when the API is unavailable, visitors are given the email address instead"
   await fillValid(page);
   await page.getByRole("button", { name: /Send message/ }).click();
   await expect(page.locator("#form-status")).toHaveClass(/is-error/);
+  await expect(page.locator("#form-status")).toContainText("(Error 503)");
   if (site.contact.email) {
     await expect(page.locator("#form-status")).toContainText(site.contact.email);
   }
