@@ -87,9 +87,17 @@
   const messages = {
     name: "Please enter your name.",
     email: "Please enter a valid email address, e.g. name@example.com.",
+    phone: "Please enter a valid mobile number (10 to 15 digits, e.g. 98765 43210).",
     interest: "Please choose what you're interested in.",
     message: "Please add a short message (at least 10 characters).",
     consent: "Please confirm you agree so we can reply to you.",
+  };
+
+  // Same rule as the server: digits, spaces, + ( ) - only, with 10 to 15 digits in total.
+  const isValidPhone = (value) => {
+    const v = value.trim();
+    const digits = v.replace(/\D/g, "");
+    return /^\+?[\d\s()-]+$/.test(v) && digits.length >= 10 && digits.length <= 15;
   };
 
   const showError = (field, text) => {
@@ -100,12 +108,13 @@
 
   const validate = () => {
     let firstInvalid = null;
-    ["name", "email", "interest", "message", "consent"].forEach((name) => {
+    ["name", "email", "phone", "interest", "message", "consent"].forEach((name) => {
       const field = form.elements.namedItem(name);
       if (!field) return;
       let ok = field.checkValidity();
       if (name === "message" && field.value.trim().length < 10) ok = false;
       if (name === "name" && field.value.trim().length < 2) ok = false;
+      if (name === "phone" && !isValidPhone(field.value)) ok = false;
       showError(field, ok ? "" : messages[name]);
       if (!ok && !firstInvalid) firstInvalid = field;
     });

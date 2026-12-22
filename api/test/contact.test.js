@@ -41,7 +41,7 @@ test("valid submission is normalised", () => {
 test("missing and invalid fields are reported", () => {
   const r = validateContact({ name: "A", email: "nope", interest: "x", message: "short", consent: false, elapsedMs: 9000 });
   assert.equal(r.ok, false);
-  assert.deepEqual(Object.keys(r.errors).sort(), ["consent", "email", "interest", "message", "name"]);
+  assert.deepEqual(Object.keys(r.errors).sort(), ["consent", "email", "interest", "message", "name", "phone"]);
 });
 
 test("honeypot and too-fast submissions are silently treated as spam", () => {
@@ -255,4 +255,31 @@ test("CONTACT_REPLY_TO overrides the reply address", async () => {
   await handleContact(fakeRequest(valid()), { env: { ...env, CONTACT_REPLY_TO: "hello@example.com" }, log: quiet, fetchImpl });
   assert.equal(calls[1].replyTo[0].address, "hello@example.com");
   assert.match(calls[1].content.plainText, /from hello@example\.com/);
+});
+
+
+// ---------------------------------------------------------------- mobile number (required)
+test("mobile number is required", () => {
+  for (const phone of [undefined, "", "   "]) {
+    const r = validateContact({ ...valid(), phone });
+    assert.equal(r.ok, false);
+    assert.ok(r.errors.phone, `phone=${JSON.stringify(phone)}`);
+  }
+});
+
+test("accepts Indian and international mobile formats", () => {
+  for (const phone of ["9876543210", "98765 43210", "+91 98765 43210", "+919876543210", "091-98765-43210", "+1 (415) 555-2671", "+44 7911 123456"]) {
+    assert.equal(validateContact({ ...valid(), phone }).ok, true, phone);
+  }
+});
+
+test("rejects numbers that are too short, too long or contain letters", () => {
+  for (const phone of ["12345", "987654321", "1234567890123456", "98765abcde", "call me", "++919876543210", "9876543210 ext 2"]) {
+    assert.ok(validateContact({ ...valid(), phone }).errors?.phone, phone);
+  }
+});
+
+test("owner notification shows the mobile number", () => {
+  const r = validateContact(valid());
+  assert.match(buildEmail(r.data).text, /Mobile:    \+91 98765 43210/);
 });
