@@ -116,3 +116,51 @@ test("rate limiting kicks in after 5 requests per window", () => {
   assert.equal(rateLimited("1.2.3.4", now + 10), true);
   assert.equal(rateLimited("5.6.7.8", now + 10), false);
 });
+
+// ---------------------------------------------------------------- origin check
+const { isAllowedOrigin } = require("../src/lib/handler");
+const hdrs = (o = {}) => { const m = new Map(Object.entries(o)); return { get: (k) => m.get(k.toLowerCase()) ?? null }; };
+
+test("origin check accepts the production domains even when Host is Azure's internal host", async () => {
+  const fetchImpl = async () => ({ status: 202, ok: true, headers: { get: () => null } });
+  for (const origin of ["https://www.dkglobalinfotech.com", "https://dkglobalinfotech.com"]) {
+    const res = await handleContact(fakeRequest(valid(), { origin, host: "internal-func-host.azurewebsites.net" }), { env, log: quiet, fetchImpl });
+    assert.equal(res.status, 200, origin);
+  }
+});
+
+test("origin check accepts this Static Web App's default and preview hostnames", () => {
+  for (const origin of [
+    "https://calm-glacier-0b9511c0f.2.azurestaticapps.net",
+    "https://calm-glacier-0b9511c0f-8.eastus2.2.azurestaticapps.net",
+  ]) assert.equal(isAllowedOrigin(origin, hdrs({ host: "x" })), true, origin);
+});
+
+test("origin check accepts a host the platform reports for the request", () => {
+  assert.equal(isAllowedOrigin("https://new.example.com", hdrs({ "x-ms-original-url": "https://new.example.com/api/contact" })), true);
+  assert.equal(isAllowedOrigin("https://new.example.com", hdrs({ "x-forwarded-host": "new.example.com" })), true);
+  assert.equal(isAllowedOrigin("https://new.example.com", hdrs({ host: "new.example.com" })), true);
+});
+
+test("origin check accepts hosts from the ALLOWED_ORIGINS setting", () => {
+  assert.equal(isAllowedOrigin("https://partner.example.org", hdrs(), { ALLOWED_ORIGINS: "https://partner.example.org, other.example" }), true);
+});
+
+test("origin check rejects other sites and look-alike hostnames", () => {
+  for (const origin of [
+    "https://evil.example",
+    "https://www.dkglobalinfotech.com.evil.com",
+    "https://evildkglobalinfotech.com",
+    "https://calm-glacier-0b9511c0f.evil.net",
+    "https://xcalm-glacier-0b9511c0f.2.azurestaticapps.net",
+    "https://someone-else.2.azurestaticapps.net",
+    "http://localhost:4280",
+    "not a url",
+  ]) assert.equal(isAllowedOrigin(origin, hdrs({ host: "internal-func-host" })), false, origin);
+});
+
+test("rejected origin returns 403 with a diagnostic code", async () => {
+  const res = await handleContact(fakeRequest(valid(), { origin: "https://evil.example" }), { env, log: quiet });
+  assert.equal(res.status, 403);
+  assert.equal(res.jsonBody.code, "origin_not_allowed");
+});

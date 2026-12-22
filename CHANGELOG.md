@@ -2,6 +2,14 @@
 
 All notable changes to this website are documented here.
 
+## [2.2.2] - 2026-12-22
+
+### Fixed
+- Contact form returned **403 Forbidden** on the live site: the origin check compared against Azure's internal host header. It now accepts the site's own domains and Static Web App hostnames, plus any host Azure reports for the request (`x-ms-original-url`, `x-forwarded-host`), and an optional `ALLOWED_ORIGINS` setting.
+
+### Added
+- Error responses include a diagnostic `code`, and the form's error message shows the HTTP status (e.g. "Error 502").
+
 ## [2.2.1] - 2026-12-22
 
 ### Changed
