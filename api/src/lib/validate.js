@@ -11,7 +11,8 @@ const INTERESTS = Object.freeze({
 });
 
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
-const PHONE_RE = /^[+\d][\d\s()-]{5,19}$/;
+const PHONE_RE = /^\+?[\d\s()-]+$/;
+const PHONE_DIGITS = { min: 10, max: 15 }; // 10-digit Indian mobile up to E.164 maximum
 // Submissions faster than this are almost certainly automated.
 const MIN_FILL_MS = 2500;
 
@@ -48,7 +49,10 @@ function validateContact(input) {
   const errors = {};
   if (data.name.length < 2 || data.name.length > 100) errors.name = "Please enter your name (2–100 characters).";
   if (!EMAIL_RE.test(data.email) || data.email.length > 150) errors.email = "Please enter a valid email address.";
-  if (data.phone && !PHONE_RE.test(data.phone)) errors.phone = "Please enter a valid phone number or leave it blank.";
+  const phoneDigits = data.phone.replace(/\D/g, "").length;
+  if (!PHONE_RE.test(data.phone) || phoneDigits < PHONE_DIGITS.min || phoneDigits > PHONE_DIGITS.max || data.phone.length > 20) {
+    errors.phone = "Please enter a valid mobile number (10 to 15 digits, e.g. 98765 43210).";
+  }
   if (!Object.prototype.hasOwnProperty.call(INTERESTS, data.interest)) errors.interest = "Please choose an option.";
   if (data.message.length < 10 || data.message.length > 2000) errors.message = "Please enter a message (10–2000 characters).";
   if (!data.consent) errors.consent = "Consent is required so we can reply.";
@@ -65,7 +69,7 @@ function buildEmail(data, { receivedAt = new Date(), siteName = "DK Global Infot
     "",
     `Name:      ${data.name}`,
     `Email:     ${data.email}`,
-    `Phone:     ${data.phone || "-"}`,
+    `Mobile:    ${data.phone}`,
     `Interest:  ${data.interestLabel}`,
     `Received:  ${receivedAt.toISOString()}`,
     "",

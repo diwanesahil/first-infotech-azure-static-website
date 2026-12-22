@@ -9,7 +9,7 @@ const site = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/site.jso
 async function fillValid(page) {
   await page.getByLabel("Full name").fill("Asha Patel");
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByLabel(/Phone/).fill("+91 98765 43210");
+  await page.getByLabel("Mobile number").fill("+91 98765 43210");
   await page.getByLabel("I'm interested in").selectOption("training");
   await page.getByLabel("How can we help?").fill("I'd like to know about the next Azure batch.");
   await page.getByRole("checkbox").check();
@@ -28,6 +28,7 @@ test("submitting an empty form shows an error for each required field", async ({
   await expect(page.locator("#form-status")).toHaveText("Please fix the highlighted fields.");
   await expect(page.locator("#name-error")).toHaveText("Please enter your name.");
   await expect(page.locator("#email-error")).toContainText("valid email address");
+  await expect(page.locator("#phone-error")).toContainText("valid mobile number");
   await expect(page.locator("#interest-error")).toHaveText("Please choose what you're interested in.");
   await expect(page.locator("#message-error")).toContainText("at least 10 characters");
   await expect(page.locator("#consent-error")).toContainText("confirm you agree");
@@ -111,4 +112,24 @@ test("honeypot spam-trap field is off-screen and skipped by keyboard and screen 
   await expect(page.locator(".hp-field")).toHaveAttribute("aria-hidden", "true");
   const box = await trap.boundingBox();
   expect(box === null || box.x + box.width <= 0).toBe(true);
+});
+
+test("mobile number is required and must have 10 to 15 digits", async ({ page }) => {
+  let apiCalled = false;
+  await page.route("**/api/contact", (route) => { apiCalled = true; return route.abort(); });
+  await fillValid(page);
+  const mobile = page.getByLabel("Mobile number");
+  await expect(mobile).toHaveAttribute("required", "");
+
+  for (const bad of ["", "12345", "98765abcde"]) {
+    await mobile.fill(bad);
+    await page.getByRole("button", { name: /Send message/ }).click();
+    await expect(page.locator("#phone-error"), `value "${bad}"`).toContainText("valid mobile number");
+    await expect(mobile).toHaveAttribute("aria-invalid", "true");
+  }
+  expect(apiCalled).toBe(false);
+
+  await mobile.fill("98765 43210");
+  await page.getByRole("button", { name: /Send message/ }).click();
+  await expect(page.locator("#phone-error")).toBeHidden();
 });

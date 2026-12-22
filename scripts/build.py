@@ -196,8 +196,10 @@ def c_contact_form(site: dict, page: dict) -> str:
             <p id="email-error" class="field-error" aria-live="polite"></p>
           </div>
           <div class="field">
-            <label for="phone">Phone <span class="hint">(optional)</span></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" inputmode="tel">
+            <label for="phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" inputmode="tel" placeholder="e.g. 98765 43210" aria-describedby="phone-hint phone-error">
+            <p id="phone-hint" class="hint">Include the country code if you're outside India.</p>
+            <p id="phone-error" class="field-error" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="interest">I'm interested in <span class="req" aria-hidden="true">*</span></label>

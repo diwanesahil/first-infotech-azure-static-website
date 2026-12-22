@@ -2,6 +2,11 @@
 
 All notable changes to this website are documented here.
 
+## [2.4.0] - 2026-12-22
+
+### Changed
+- Contact form: **mobile number is now required** (10–15 digits; spaces, +, (), - allowed), validated in the browser and on the server. Field relabelled "Mobile number" with a hint about country codes. Privacy policy updated.
+
 ## [2.3.0] - 2026-12-22
 
 ### Added
