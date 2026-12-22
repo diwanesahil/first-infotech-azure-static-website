@@ -2,6 +2,13 @@
 
 All notable changes to this website are documented here.
 
+## [2.3.0] - 2026-12-22
+
+### Added
+- Automatic confirmation email to the visitor after a successful enquiry (fixed wording, replies go to the business inbox). On by default; `AUTO_REPLY=false` turns it off; `CONTACT_REPLY_TO` sets the reply address.
+- Abuse protection for confirmations: visitor's message is never echoed, name used only if it looks like a real name, max 3 per address per day, never blocks the enquiry.
+- Privacy policy mentions the confirmation email.
+
 ## [2.2.2] - 2026-12-22
 
 ### Fixed

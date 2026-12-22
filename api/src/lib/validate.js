@@ -77,4 +77,40 @@ function buildEmail(data, { receivedAt = new Date(), siteName = "DK Global Infot
   return { subject, text: lines.join("\n") };
 }
 
-module.exports = { validateContact, buildEmail, INTERESTS, MIN_FILL_MS };
+/**
+ * Name used in the greeting of the auto-reply. Visitor input is only used if it looks like
+ * a real name (letters, apostrophes, hyphens), so the form can't be used to email arbitrary text.
+ */
+function safeFirstName(name) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "";
+  return /^[\p{L}][\p{L}\p{M}'-]{0,29}$/u.test(first) ? first : "";
+}
+
+/**
+ * Fixed-wording confirmation sent to the visitor. It deliberately does NOT repeat the
+ * visitor's message, so the form can't be abused to send spam content to third parties.
+ */
+function buildAutoReply(data, { siteName = "DK Global Infotech", siteUrl = "https://www.dkglobalinfotech.com", replyAddress = "" } = {}) {
+  const first = safeFirstName(data.name);
+  const subject = `We've received your enquiry - ${siteName}`;
+  const lines = [
+    `Hi ${first || "there"},`,
+    "",
+    `Thank you for contacting ${siteName}. We've received your enquiry about: ${data.interestLabel}.`,
+    "",
+    replyAddress
+      ? `We'll get back to you by email from ${replyAddress} as soon as we can. If you need to add anything, simply reply to this email.`
+      : "We'll get back to you by email as soon as we can. If you need to add anything, simply reply to this email.",
+    "",
+    "Best regards,",
+    siteName,
+    siteUrl,
+    "",
+    "---",
+    `This is an automatic confirmation because this email address was entered in the contact form at ${siteUrl}.`,
+    "If you didn't contact us, you can safely ignore this email.",
+  ];
+  return { subject, text: lines.join("\n") };
+}
+
+module.exports = { validateContact, buildEmail, buildAutoReply, safeFirstName, INTERESTS, MIN_FILL_MS };

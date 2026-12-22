@@ -93,7 +93,17 @@ The form posts to `/api/contact`, which sends an email through **Azure Communica
    | `CONTACT_SENDER` | `DoNotReply@<guid>.azurecomm.net` |
    | `CONTACT_TO` | `you@yourcompany.com` (comma-separate multiple) |
 
-Until these are set the API returns `503` and visitors see a friendly "temporarily unavailable" message (with your email as a fallback if `contact.email` is set in `site.json`).
+Optional settings:
+
+| Name | Default | Purpose |
+| --- | --- | --- |
+| `AUTO_REPLY` | on | Sends the visitor a fixed-wording confirmation email. Set to `false` to turn it off. |
+| `CONTACT_REPLY_TO` | first `CONTACT_TO` address | Where replies to the confirmation go. |
+| `ALLOWED_ORIGINS` | none | Extra website addresses allowed to submit the form. |
+
+The confirmation never repeats the visitor's message, only uses their first name if it looks like a real name, and is limited to 3 per email address per day, so the form can't be used to send spam to other people. If it fails, the enquiry still goes through.
+
+Until the required settings are set the API returns `503` and visitors see a friendly "temporarily unavailable" message (with your email as a fallback if `contact.email` is set in `site.json`).
 
 Spam protection: honeypot field, minimum fill time, origin check, payload size limit and per-IP rate limiting.
 

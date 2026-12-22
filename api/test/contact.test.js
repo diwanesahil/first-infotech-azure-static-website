@@ -80,8 +80,8 @@ test("ACS HMAC signature matches the documented scheme", () => {
 
 test("handler sends email through ACS and returns 200", async () => {
   let call;
-  const fetchImpl = async (url, init) => { call = { url, init }; return { status: 202, ok: true, headers: { get: () => null } }; };
-  const res = await handleContact(fakeRequest(valid()), { env, log: quiet, fetchImpl });
+  const fetchImpl = async (url, init) => { call = call || { url, init }; return { status: 202, ok: true, headers: { get: () => null } }; };
+  const res = await handleContact(fakeRequest(valid()), { env: { ...env, AUTO_REPLY: "false" }, log: quiet, fetchImpl });
   assert.equal(res.status, 200);
   assert.match(call.url, /^https:\/\/demo\.communication\.azure\.com\/emails:send\?api-version=/);
   const payload = JSON.parse(call.init.body);
@@ -163,4 +163,96 @@ test("rejected origin returns 403 with a diagnostic code", async () => {
   const res = await handleContact(fakeRequest(valid(), { origin: "https://evil.example" }), { env, log: quiet });
   assert.equal(res.status, 403);
   assert.equal(res.jsonBody.code, "origin_not_allowed");
+});
+
+
+// ---------------------------------------------------------------- auto-reply
+const { buildAutoReply, safeFirstName } = require("../src/lib/validate");
+const { _autoReplies, autoReplyEnabled } = require("../src/lib/handler");
+
+function recorder(statusFor = () => 202) {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    const payload = JSON.parse(init.body);
+    calls.push(payload);
+    const status = statusFor(payload, calls.length);
+    return { status, ok: status < 300, text: async () => "x", headers: { get: () => null } };
+  };
+  return { calls, fetchImpl };
+}
+
+test("visitor gets a confirmation email after the owner notification", async () => {
+  _autoReplies.clear();
+  const { calls, fetchImpl } = recorder();
+  const res = await handleContact(fakeRequest(valid()), { env, log: quiet, fetchImpl });
+  assert.equal(res.status, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].recipients.to[0].address, "owner@example.com");
+  const reply = calls[1];
+  assert.equal(reply.recipients.to[0].address, "asha@example.com");
+  assert.equal(reply.replyTo[0].address, "owner@example.com");
+  assert.match(reply.content.subject, /received your enquiry/);
+  assert.match(reply.content.plainText, /^Hi Asha,/);
+  assert.match(reply.content.plainText, /Training course/);
+});
+
+test("confirmation never repeats the visitor's message", async () => {
+  _autoReplies.clear();
+  const { calls, fetchImpl } = recorder();
+  const message = "BUY CHEAP STUFF at http://spam.example now!!!";
+  await handleContact(fakeRequest({ ...valid(), message }), { env, log: quiet, fetchImpl });
+  assert.ok(!calls[1].content.plainText.includes("spam.example"));
+  assert.ok(calls[0].content.plainText.includes("spam.example")); // owner still sees it
+});
+
+test("greeting only uses names that look like names", () => {
+  assert.equal(safeFirstName("Asha Patel"), "Asha");
+  assert.equal(safeFirstName("José"), "José");
+  assert.equal(safeFirstName("http://spam.example"), "");
+  assert.equal(safeFirstName("<b>x</b>"), "");
+  const { text } = buildAutoReply({ name: "www.spam.example", interestLabel: "Training course" });
+  assert.match(text, /^Hi there,/);
+  assert.ok(!text.includes("spam.example"));
+});
+
+test("AUTO_REPLY=false turns the confirmation off", async () => {
+  _autoReplies.clear();
+  assert.equal(autoReplyEnabled({}), true);
+  for (const v of ["false", "off", "0", "No"]) assert.equal(autoReplyEnabled({ AUTO_REPLY: v }), false, v);
+  const { calls, fetchImpl } = recorder();
+  await handleContact(fakeRequest(valid()), { env: { ...env, AUTO_REPLY: "false" }, log: quiet, fetchImpl });
+  assert.equal(calls.length, 1);
+});
+
+test("a failed confirmation does not fail the enquiry", async () => {
+  _autoReplies.clear();
+  const { calls, fetchImpl } = recorder((_p, n) => (n === 2 ? 500 : 202));
+  const res = await handleContact(fakeRequest(valid()), { env, log: quiet, fetchImpl });
+  assert.equal(res.status, 200);
+  assert.equal(calls.length, 2);
+});
+
+test("no confirmation if the owner notification failed", async () => {
+  _autoReplies.clear();
+  const { calls, fetchImpl } = recorder(() => 401);
+  const res = await handleContact(fakeRequest(valid()), { env, log: quiet, fetchImpl });
+  assert.equal(res.status, 502);
+  assert.equal(calls.length, 1);
+});
+
+test("one address gets at most 3 confirmations a day", async () => {
+  _autoReplies.clear();
+  _hits.clear();
+  const { calls, fetchImpl } = recorder();
+  for (let i = 0; i < 5; i++) await handleContact(fakeRequest(valid()), { env, log: quiet, fetchImpl });
+  const confirmations = calls.filter((c) => c.recipients.to[0].address === "asha@example.com");
+  assert.equal(confirmations.length, 3);
+});
+
+test("CONTACT_REPLY_TO overrides the reply address", async () => {
+  _autoReplies.clear();
+  const { calls, fetchImpl } = recorder();
+  await handleContact(fakeRequest(valid()), { env: { ...env, CONTACT_REPLY_TO: "hello@example.com" }, log: quiet, fetchImpl });
+  assert.equal(calls[1].replyTo[0].address, "hello@example.com");
+  assert.match(calls[1].content.plainText, /from hello@example\.com/);
 });
