@@ -2,6 +2,11 @@
 
 All notable changes to this website are documented here.
 
+## [2.2.1] - 2026-12-22
+
+### Changed
+- Contact email shown on the site is now `contact@dkglobalinfotech.com` (replaces the personal address).
+
 ## [2.2.0] - 2026-12-21
 
 ### Added
