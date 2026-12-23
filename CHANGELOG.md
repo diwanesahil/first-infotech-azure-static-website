@@ -2,6 +2,11 @@
 
 All notable changes to this website are documented here.
 
+## [2.4.1] - 2026-12-23
+
+### Changed
+- Course durations: Azure Cloud Engineering, Terraform on Azure, Docker, Kubernetes & AKS and Azure DevOps are now **12 weeks** each; the Complete Azure & DevOps Program is **18 weeks**.
+
 ## [2.4.0] - 2026-12-22
 
 ### Changed
