@@ -67,7 +67,7 @@
       "summary": "Build, secure and operate real infrastructure on Microsoft Azure.",
       "intro": "A practical foundation in Azure for people who want to work as cloud or infrastructure engineers. You'll design networks, deploy compute and storage, set up identity and monitoring, and finish by deploying a complete multi-tier application.",
       "price": 10000,
-      "duration": "2 weeks",
+      "duration": "12 weeks",
       "level": "Beginner to intermediate",
       "format": "Live, instructor-led with hands-on labs",
       "audience": [
@@ -125,7 +125,7 @@
       "summary": "Automate Azure infrastructure with reusable Infrastructure as Code.",
       "intro": "Learn to describe Azure infrastructure as code with Terraform, so environments are repeatable, reviewable and safe to change. The course moves from first resources to modules, remote state and automated pipelines.",
       "price": 7000,
-      "duration": "2 weeks",
+      "duration": "12 weeks",
       "level": "Intermediate",
       "format": "Live, instructor-led with hands-on labs",
       "audience": [
@@ -178,7 +178,7 @@
       "summary": "Containerise applications and run them on Azure Kubernetes Service.",
       "intro": "Go from a working application to a production-style deployment on Azure Kubernetes Service. You'll package apps with Docker, learn core Kubernetes objects, and operate a cluster with ingress, scaling and monitoring.",
       "price": 7000,
-      "duration": "2 weeks",
+      "duration": "12 weeks",
       "level": "Intermediate",
       "format": "Live, instructor-led with hands-on labs",
       "audience": [
@@ -231,7 +231,7 @@
       "summary": "Build CI/CD pipelines and improve how your team ships software.",
       "intro": "Learn to automate building, testing and releasing software with Azure DevOps. You'll create YAML pipelines, manage environments and approvals, and deploy to Azure safely and repeatably.",
       "price": 7000,
-      "duration": "2 weeks",
+      "duration": "12 weeks",
       "level": "Beginner to intermediate",
       "format": "Live, instructor-led with hands-on labs",
       "audience": [
@@ -286,7 +286,7 @@
       "intro": "Our complete career pathway combines all four courses into one structured program. You'll build cloud infrastructure, automate it with Terraform, run applications on AKS and ship them with CI/CD, finishing with an end-to-end portfolio project.",
       "price": 28000,
       "saving": 3000,
-      "duration": "6 weeks",
+      "duration": "18 weeks",
       "level": "Beginner to job-ready",
       "format": "Live, instructor-led with hands-on labs and a capstone",
       "audience": [
